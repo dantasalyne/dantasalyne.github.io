@@ -102,6 +102,26 @@
   .btn.main svg{stroke:var(--soft)}
   .btn.main:hover{background:var(--ink);border-color:var(--ink)}
 
+  /* ---------- animações ---------- */
+  .arch{animation:float 5s ease-in-out infinite}
+  .frame{animation:floatFrame 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-7px)}}
+  @keyframes floatFrame{0%,100%{transform:translate(12px,12px)}50%{transform:translate(12px,5px)}}
+
+  .btn{position:relative;overflow:hidden}
+  .btn.main::after{
+    content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);
+    animation:shine 3.5s ease-in-out 1.2s infinite;
+  }
+  @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+
+  .tag svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 4s ease-in-out infinite}
+  .tag svg path+path{animation-name:drawHead}
+  .tag.t2 svg path{animation-delay:1.3s}
+  @keyframes draw{0%{stroke-dashoffset:60;opacity:1}30%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+  @keyframes drawHead{0%,25%{stroke-dashoffset:60;opacity:1}40%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+
   .rise{opacity:0;transform:translateY(12px);animation:rise .7s ease forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
@@ -111,6 +131,7 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .rise{opacity:1;transform:none}
+    .tag svg path{stroke-dashoffset:0}
   }
 </style>
 </head>
