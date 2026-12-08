@@ -168,12 +168,20 @@
       <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
       <span class="txt">Minhas indicações</span><span class="go">→</span>
     </a>
-    <a class="btn rise" style="animation-delay:.44s" href="https://mail.google.com/mail/?view=cm&amp;to=alynedantasrosa@gmail.com" target="_blank" rel="noopener">
+    <a class="btn rise" style="animation-delay:.44s" id="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alynedantasrosa@gmail.com" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
       <span class="txt">E-mail</span><span class="go">→</span>
     </a>
   </nav>
 
 </main>
+<script>
+  /* No celular, abre o app de e-mail (Gmail) já com o destinatário preenchido */
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    var e = document.getElementById('email');
+    e.href = 'mailto:alynedantasrosa@gmail.com';
+    e.removeAttribute('target');
+  }
+</script>
 </body>
 </html>
